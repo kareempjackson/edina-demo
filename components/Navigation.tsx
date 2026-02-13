@@ -1,4 +1,5 @@
 import { navLinks } from '@/lib/data';
+import Image from 'next/image';
 
 export default function Navigation({ onOpenDrawer }: { onOpenDrawer?: string }) {
   return (
@@ -7,9 +8,7 @@ export default function Navigation({ onOpenDrawer }: { onOpenDrawer?: string }) 
         position: 'sticky',
         top: 0,
         zIndex: 100,
-        background: 'rgba(255,255,255,.92)',
-        backdropFilter: 'blur(12px)',
-        WebkitBackdropFilter: 'blur(12px)',
+        background: '#fff',
         borderBottom: '1px solid var(--color-rule)',
       }}
     >
@@ -23,36 +22,14 @@ export default function Navigation({ onOpenDrawer }: { onOpenDrawer?: string }) 
           }}
         >
           {/* Brand */}
-          <a href="#" style={{ display: 'flex', alignItems: 'center', gap: 9, textDecoration: 'none' }}>
-            <div
-              style={{
-                width: 28,
-                height: 28,
-                borderRadius: '50%',
-                background: 'var(--color-green)',
-                display: 'grid',
-                placeItems: 'center',
-                color: '#fff',
-                fontFamily: 'var(--font-fraunces), serif',
-                fontSize: 11,
-                fontWeight: 600,
-                lineHeight: 1,
-              }}
-            >
-              E
-            </div>
-            <span
-              style={{
-                fontFamily: 'var(--font-fraunces), serif',
-                fontSize: 14.5,
-                fontWeight: 500,
-                lineHeight: 1,
-                color: 'var(--color-green)',
-                letterSpacing: '-.02em',
-              }}
-            >
-              Better Together Edina
-            </span>
+          <a href="#" style={{ display: 'flex', alignItems: 'center', textDecoration: 'none', height: '32px' }}>
+            <Image
+              src="/images/BetterTogetherLockUp_PPT.jpeg"
+              alt="Better Together Edina"
+              width={200}
+              height={50}
+              style={{ width: 'auto', height: '100%', objectFit: 'contain' }}
+            />
           </a>
 
           {/* Center Links */}

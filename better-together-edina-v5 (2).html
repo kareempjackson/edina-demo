@@ -1,0 +1,809 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#00694E">
+  <title>Better Together Edina</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,300;1,9..144,400&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --g: #00694E;
+      --g2: #005840;
+      --g3: #00321E;
+      --gt: #e8f4ee;
+      --ink: #0e1311;
+      --tx: #293330;
+      --mt: #5c6963;
+      --dm: #8a9690;
+      --sv: #b3bdb7;
+      --rl: #dee2df;
+      --tn: #f1f3f2;
+      --bg: #f7f8f7;
+      --w: #ffffff;
+      --am: #9a7200;
+      --bl: #17527a;
+      --cr: #843628;
+      --r: 8px;
+      --rl2: 12px;
+      --e: .18s cubic-bezier(.4,0,.2,1);
+      --eo: .5s cubic-bezier(.16,1,.3,1);
+      --mx: 1240px;
+    }
+
+    *,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+    html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+
+    body{
+      font-family:'DM Sans',-apple-system,BlinkMacSystemFont,sans-serif;
+      background:var(--bg);color:var(--tx);
+      -webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale;
+      overflow-x:hidden;font-size:15px;line-height:1.55;
+    }
+    img{display:block;max-width:100%}
+    button{font-family:inherit;cursor:pointer}
+    a{color:inherit}
+    ::selection{background:var(--gt);color:var(--g)}
+
+    .cx{max-width:var(--mx);margin:0 auto;padding:0 24px}
+    @media(min-width:768px){.cx{padding:0 40px}}
+
+    /* ═══ FOCUS ═══ */
+    :focus-visible{outline:2px solid var(--g);outline-offset:2px;border-radius:4px}
+
+    /* ═══ ALERT ═══ */
+    .al{
+      background:var(--ink);color:rgba(255,255,255,.7);
+      padding:9px 24px;font-size:12.5px;text-align:center;
+      display:flex;align-items:center;justify-content:center;gap:8px;
+      position:relative;letter-spacing:.01em;
+    }
+    .al-d{width:4px;height:4px;border-radius:50%;background:#d4a017;flex-shrink:0}
+    .al a{color:#fff;font-weight:600;text-decoration:none;border-bottom:1px solid rgba(255,255,255,.2);transition:border-color var(--e)}
+    .al a:hover{border-color:#fff}
+    .al-x{
+      position:absolute;right:14px;top:50%;transform:translateY(-50%);
+      background:0;border:0;color:rgba(255,255,255,.2);font-size:16px;
+      padding:4px 6px;line-height:1;transition:color var(--e);
+    }
+    .al-x:hover{color:rgba(255,255,255,.5)}
+
+    /* ═══ NAV ═══ */
+    .nw{
+      position:sticky;top:0;z-index:100;
+      background:rgba(255,255,255,.92);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);
+      border-bottom:1px solid var(--rl);
+    }
+    .n{display:flex;align-items:center;justify-content:space-between;height:52px}
+    .nb{display:flex;align-items:center;gap:9px;text-decoration:none}
+    .nm{
+      width:28px;height:28px;border-radius:50%;background:var(--g);
+      display:grid;place-items:center;
+      color:#fff;font:600 11px/1 'Fraunces',serif;
+    }
+    .nw-t{font:500 14.5px/1 'Fraunces',serif;color:var(--g);letter-spacing:-.02em}
+    .nc{display:flex;gap:1px;list-style:none}
+    .nc a{
+      text-decoration:none;font-size:13px;font-weight:500;color:var(--mt);
+      padding:5px 12px;border-radius:5px;transition:all var(--e);
+    }
+    .nc a:hover{color:var(--ink)}
+    .nc a.on{color:var(--g);background:var(--gt)}
+    .nr{display:flex;align-items:center;gap:3px}
+    .n-lang{
+      font-size:11.5px;color:var(--mt);padding:4px 9px;border-radius:4px;
+      border:1px solid var(--rl);background:#fff;transition:border-color var(--e);
+    }
+    .n-lang:hover{border-color:var(--sv)}
+    .n-si{font-size:13px;font-weight:600;color:var(--g);text-decoration:none;padding:5px 10px}
+    .n-cta{
+      background:var(--g);color:#fff;border:0;padding:6px 15px;border-radius:5px;
+      font-size:12.5px;font-weight:600;transition:background var(--e);
+    }
+    .n-cta:hover{background:var(--g2)}
+
+    /* Burger */
+    .burger{display:none;background:0;border:0;padding:6px;color:var(--ink)}
+    .burger svg{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round}
+
+    /* Mobile Drawer */
+    .drawer-overlay{
+      position:fixed;inset:0;z-index:199;background:rgba(0,0,0,.3);
+      opacity:0;pointer-events:none;transition:opacity .25s ease;
+    }
+    .drawer-overlay.open{opacity:1;pointer-events:auto}
+    .drawer{
+      position:fixed;top:0;right:0;bottom:0;z-index:200;
+      width:min(320px,85vw);background:var(--w);
+      transform:translateX(100%);transition:transform .3s cubic-bezier(.32,.72,0,1);
+      display:flex;flex-direction:column;
+    }
+    .drawer.open{transform:translateX(0)}
+    .drawer-head{
+      display:flex;align-items:center;justify-content:space-between;
+      padding:16px 20px;border-bottom:1px solid var(--tn);
+    }
+    .drawer-close{background:0;border:0;padding:6px;color:var(--mt)}
+    .drawer-close svg{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round}
+    .drawer-links{flex:1;padding:8px 0;overflow-y:auto}
+    .drawer-links a{
+      display:flex;align-items:center;height:48px;padding:0 24px;
+      text-decoration:none;font-size:16px;font-weight:500;color:var(--tx);
+      transition:background var(--e);
+    }
+    .drawer-links a:hover,.drawer-links a:active{background:var(--tn)}
+    .drawer-links a.on{color:var(--g)}
+    .drawer-actions{padding:16px 20px;border-top:1px solid var(--tn);display:flex;flex-direction:column;gap:8px}
+    .drawer-actions .n-cta{text-align:center;padding:12px;font-size:14px;border-radius:8px}
+    .drawer-actions .n-si{text-align:center;font-size:14px;padding:10px}
+
+    @media(max-width:860px){
+      .nc,.n-lang,.n-si,.n-cta{display:none}
+      .burger{display:block}
+    }
+
+    /* ═══ HERO ═══ */
+    .hero{position:relative;overflow:hidden;padding:68px 0 0}
+    .hero-bg{position:absolute;inset:0}
+    .hero-bg img{width:100%;height:100%;object-fit:cover;object-position:center 40%}
+    .hero-bg::after{
+      content:'';position:absolute;inset:0;
+      background:linear-gradient(180deg,rgba(0,50,30,.94) 0%,rgba(0,50,30,.86) 50%,rgba(0,50,30,.97) 100%);
+    }
+    .hero-in{position:relative;z-index:2;text-align:center}
+    .hero-ov{
+      display:inline-flex;align-items:center;gap:6px;
+      font-size:10px;font-weight:700;letter-spacing:.18em;
+      text-transform:uppercase;color:rgba(255,255,255,.28);margin-bottom:20px;
+    }
+    .hero-ov::before,.hero-ov::after{
+      content:'';width:20px;height:1px;background:rgba(255,255,255,.12);
+    }
+    .hero h1{
+      font-family:'Fraunces',serif;
+      font-size:clamp(30px,5.2vw,56px);
+      font-weight:300;line-height:1.06;color:#fff;
+      letter-spacing:-.035em;max-width:640px;margin:0 auto 12px;
+    }
+    .hero h1 em{font-weight:400;font-style:italic;color:#7ee0be}
+    .hero-p{
+      font-size:15px;font-weight:300;line-height:1.7;color:rgba(255,255,255,.42);
+      max-width:440px;margin:0 auto 28px;letter-spacing:.01em;
+    }
+
+    .sb{
+      max-width:560px;margin:0 auto;
+      background:var(--w);border-radius:var(--r);display:flex;align-items:center;
+    }
+    .sb svg{
+      margin-left:14px;width:16px;height:16px;flex-shrink:0;
+      stroke:var(--sv);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;
+    }
+    .sb input{
+      flex:1;border:0;outline:0;padding:12px 10px;font-size:14px;
+      font-family:inherit;background:0;color:var(--ink);min-width:0;
+    }
+    .sb input::placeholder{color:var(--sv);font-weight:300}
+    .sb-go{
+      background:var(--g);color:#fff;border:0;border-radius:6px;
+      padding:8px 18px;font-size:12.5px;font-weight:600;margin:3px;
+      font-family:inherit;transition:background var(--e);white-space:nowrap;
+    }
+    .sb-go:hover{background:var(--g2)}
+
+    .hero-tags{
+      margin-top:10px;font-size:11px;color:rgba(255,255,255,.22);
+      display:flex;align-items:center;justify-content:center;gap:4px;flex-wrap:wrap;
+    }
+    .hero-tags span{
+      padding:2px 8px;border:1px solid rgba(255,255,255,.06);border-radius:3px;
+      cursor:pointer;transition:all var(--e);
+    }
+    .hero-tags span:hover{border-color:rgba(255,255,255,.15);color:rgba(255,255,255,.4)}
+
+    .hero-nums{
+      display:grid;grid-template-columns:repeat(4,1fr);
+      margin-top:40px;border-top:1px solid rgba(255,255,255,.05);
+    }
+    .hn{
+      padding:22px 12px;text-align:center;
+      border-right:1px solid rgba(255,255,255,.03);
+    }
+    .hn:last-child{border-right:0}
+    .hn-v{
+      font-family:'Fraunces',serif;font-size:22px;font-weight:400;
+      color:#fff;letter-spacing:-.02em;
+    }
+    .hn-l{
+      font-size:9.5px;color:rgba(255,255,255,.26);font-weight:600;
+      letter-spacing:.07em;text-transform:uppercase;margin-top:2px;
+    }
+
+    @media(max-width:600px){
+      .hero{padding:52px 0 0}
+      .hero-nums{grid-template-columns:repeat(2,1fr)}
+      .hn:nth-child(2){border-right:0}
+      .sb-go span{display:none}
+      .sb-go::after{content:'→';font-size:16px}
+    }
+
+    /* ═══ FILTERS ═══ */
+    .fl{background:#fff;border-bottom:1px solid var(--rl);padding:10px 0;overflow:hidden}
+    .fl-r{display:flex;align-items:center;justify-content:space-between;gap:10px}
+    .fl-s{
+      display:flex;align-items:center;gap:4px;
+      overflow-x:auto;-webkit-overflow-scrolling:touch;flex:1;
+      scrollbar-width:none;
+    }
+    .fl-s::-webkit-scrollbar{display:none}
+    .fl-lb{
+      font-size:10px;font-weight:700;color:var(--dm);
+      text-transform:uppercase;letter-spacing:.08em;margin-right:2px;white-space:nowrap;
+    }
+    .ch{
+      padding:5px 13px;border-radius:5px;font-size:12px;font-weight:500;
+      border:1px solid var(--rl);background:#fff;color:var(--mt);
+      white-space:nowrap;transition:all var(--e);font-family:inherit;
+    }
+    .ch:hover{border-color:var(--sv);color:var(--ink)}
+    .ch.on{background:var(--g);border-color:var(--g);color:#fff}
+    .sg{display:flex;border:1px solid var(--rl);border-radius:5px;overflow:hidden;flex-shrink:0}
+    .sg button{
+      padding:5px 11px;border:0;background:#fff;font-size:11px;
+      font-weight:500;color:var(--dm);border-right:1px solid var(--rl);
+      transition:all var(--e);font-family:inherit;
+    }
+    .sg button:last-child{border-right:0}
+    .sg button.on{background:var(--tn);color:var(--ink)}
+    @media(max-width:600px){.sg{display:none}}
+
+    /* ═══ SECTIONS ═══ */
+    .sc{padding:44px 0}
+    .sh{display:flex;align-items:baseline;justify-content:space-between;margin-bottom:22px;gap:12px}
+    .sh h2{
+      font-family:'Fraunces',serif;font-size:19px;font-weight:500;
+      color:var(--ink);letter-spacing:-.015em;
+    }
+    .sh small{font-size:12.5px;color:var(--dm);display:block;margin-top:1px;font-weight:400}
+    .sl{font-size:12px;font-weight:600;color:var(--g);text-decoration:none;white-space:nowrap}
+    .sl:hover{color:var(--g2)}
+
+    /* ═══ CARDS ═══ */
+    .gf{display:grid;grid-template-columns:1.1fr 1fr 1fr;gap:12px}
+    .ga{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+
+    .cd{
+      background:#fff;border-radius:var(--rl2);border:1px solid var(--rl);
+      overflow:hidden;display:flex;flex-direction:column;
+      transition:border-color var(--e);cursor:pointer;
+    }
+    .cd:hover{border-color:var(--sv)}
+
+    .ci{position:relative;overflow:hidden}
+    .ci img{
+      width:100%;height:100%;object-fit:cover;
+      transition:transform .7s cubic-bezier(.16,1,.3,1);
+    }
+    .cd:hover .ci img{transform:scale(1.03)}
+    .ci-ov{
+      position:absolute;bottom:0;left:0;right:0;top:30%;
+      background:linear-gradient(0deg,rgba(0,0,0,.3) 0%,transparent 100%);
+    }
+
+    .fi{height:210px}
+    .gf>.cd:first-child .fi{height:270px}
+    .si{height:130px}
+
+    .bg{
+      position:absolute;top:10px;left:10px;
+      padding:3px 8px;border-radius:3px;
+      font-size:9px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:#fff;
+    }
+    .bg-g{background:var(--g)}.bg-a{background:var(--am)}.bg-b{background:var(--bl)}.bg-c{background:var(--cr)}
+    .dt{
+      position:absolute;top:10px;right:10px;
+      padding:2px 6px;border-radius:3px;
+      font-size:8.5px;font-weight:700;letter-spacing:.04em;
+      background:rgba(255,255,255,.88);color:var(--mt);text-transform:uppercase;
+    }
+
+    .cb{padding:16px;flex:1;display:flex;flex-direction:column}
+    .gf>.cd:first-child .cb{padding:18px}
+    .cc{font-size:9.5px;font-weight:700;color:var(--g);letter-spacing:.08em;text-transform:uppercase;margin-bottom:4px}
+    .ct{
+      font-family:'Fraunces',serif;font-weight:500;line-height:1.25;
+      color:var(--ink);margin-bottom:5px;letter-spacing:-.01em;
+    }
+    .ft-sz{font-size:16px}
+    .gf>.cd:first-child .ft-sz{font-size:18px}
+    .sm-sz{font-size:15px}
+    .ce{
+      font-size:12.5px;color:var(--mt);line-height:1.5;margin-bottom:12px;flex:1;
+      display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;
+    }
+    .cf{
+      display:flex;align-items:center;justify-content:space-between;
+      padding-top:10px;border-top:1px solid var(--tn);
+    }
+    .cm{display:flex;gap:8px}
+    .cm span{
+      font-size:11px;color:var(--dm);font-weight:500;
+      display:flex;align-items:center;gap:3px;
+    }
+    .cm svg{width:11px;height:11px;stroke:var(--dm);fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+    .ph{display:flex;align-items:center;gap:3px}
+    .pt{display:flex;gap:2px}
+    .ps{width:10px;height:2.5px;border-radius:1.5px;background:var(--rl)}
+    .ps.on{background:var(--g)}
+    .pn{font-size:9.5px;color:var(--dm);font-weight:600}
+
+    @media(max-width:1000px){.gf,.ga{grid-template-columns:1fr 1fr}}
+    @media(max-width:600px){.gf,.ga{grid-template-columns:1fr}}
+
+    .mb{text-align:center;margin-top:24px}
+    .mb button{
+      background:#fff;border:1px solid var(--rl);color:var(--mt);
+      padding:9px 24px;border-radius:6px;font-size:12.5px;font-weight:600;
+      font-family:inherit;transition:all var(--e);
+    }
+    .mb button:hover{border-color:var(--g);color:var(--g)}
+
+    /* ═══ MAP ═══ */
+    .mw{
+      border-radius:var(--rl2);border:1px solid var(--rl);
+      overflow:hidden;height:340px;position:relative;background:#fff;
+    }
+    .mbg{
+      width:100%;height:100%;
+      background:linear-gradient(155deg,#cdd6cf 0%,#b9c4bc 50%,#aeb9b2 100%);
+      position:relative;
+    }
+    .pn2{position:absolute;cursor:pointer;transition:transform var(--e)}
+    .pn2:hover{transform:scale(1.1);z-index:5}
+    .pd{
+      width:24px;height:24px;border-radius:50%;
+      display:grid;place-items:center;
+      font-size:9px;font-weight:700;color:#fff;border:2px solid #fff;
+    }
+    .pd.pg{background:var(--g)}.pd.pa{background:var(--am)}.pd.pb{background:var(--bl)}
+    .pp{
+      position:absolute;bottom:calc(100% + 6px);left:50%;transform:translateX(-50%);
+      background:var(--ink);color:#fff;padding:3px 8px;border-radius:3px;
+      font-size:10px;font-weight:600;white-space:nowrap;
+      opacity:0;pointer-events:none;transition:all var(--e);
+    }
+    .pp::after{
+      content:'';position:absolute;top:100%;left:50%;transform:translateX(-50%);
+      border:4px solid transparent;border-top-color:var(--ink);
+    }
+    .pn2:hover .pp{opacity:1;bottom:calc(100% + 10px)}
+
+    .mc{
+      position:absolute;top:12px;left:12px;
+      background:#fff;border-radius:var(--r);padding:10px 14px;
+      border:1px solid var(--rl);
+    }
+    .mc h3{font:500 12.5px/1.2 'Fraunces',serif;color:var(--ink);margin-bottom:1px}
+    .mc p{font-size:10.5px;color:var(--mt)}
+    .ms{
+      position:absolute;top:12px;right:12px;
+      background:#fff;border-radius:5px;display:flex;border:1px solid var(--rl);overflow:hidden;
+    }
+    .ms input{border:0;outline:0;padding:7px 10px;font-size:11.5px;width:140px;font-family:inherit;background:0}
+    .ms button{background:var(--g);color:#fff;border:0;padding:7px 10px;font-size:10.5px;font-weight:600;font-family:inherit}
+    .ml{
+      position:absolute;bottom:12px;right:12px;
+      background:#fff;border-radius:5px;padding:8px 12px;
+      border:1px solid var(--rl);display:flex;gap:12px;
+    }
+    .ml-i{display:flex;align-items:center;gap:4px;font-size:10px;color:var(--mt);font-weight:500}
+    .ml-d{width:6px;height:6px;border-radius:50%}
+    @media(max-width:600px){
+      .mw{height:260px}
+      .ms{display:none}
+    }
+
+    /* ═══ UPDATES ═══ */
+    .gu{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+    .uc{
+      background:#fff;border-radius:var(--rl2);border:1px solid var(--rl);
+      padding:18px 20px;display:flex;gap:14px;
+      transition:border-color var(--e);cursor:pointer;
+    }
+    .uc:hover{border-color:var(--sv)}
+    .ud{text-align:center;flex-shrink:0;min-width:36px}
+    .ud-m{font-size:9px;font-weight:700;color:var(--g);letter-spacing:.08em;text-transform:uppercase}
+    .ud-d{font-family:'Fraunces',serif;font-size:20px;font-weight:500;color:var(--ink);line-height:1.1}
+    .ub h3{font-size:13.5px;font-weight:600;color:var(--ink);margin-bottom:2px;line-height:1.35}
+    .ub p{
+      font-size:12px;color:var(--mt);line-height:1.5;
+      display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;
+    }
+    .ut{
+      display:inline-block;margin-top:6px;
+      padding:2px 6px;border-radius:3px;
+      font-size:9px;font-weight:700;background:var(--gt);color:var(--g);
+      letter-spacing:.03em;text-transform:uppercase;
+    }
+    @media(max-width:700px){.gu{grid-template-columns:1fr}}
+
+    /* ═══ CTA ═══ */
+    .cta{
+      background:var(--g3);border-radius:var(--rl2);
+      padding:40px 44px;display:flex;align-items:center;
+      justify-content:space-between;gap:28px;
+    }
+    .cta h2{
+      font-family:'Fraunces',serif;font-size:21px;font-weight:400;
+      color:#fff;line-height:1.28;letter-spacing:-.01em;
+    }
+    .cta p{font-size:13px;color:rgba(255,255,255,.38);margin-top:4px;line-height:1.6;max-width:380px}
+    .cta-f{display:flex;gap:4px;flex-shrink:0}
+    .cta-f input{
+      padding:10px 14px;border-radius:6px;border:1px solid rgba(255,255,255,.08);
+      background:rgba(255,255,255,.04);color:#fff;font-size:13px;
+      font-family:inherit;width:220px;outline:0;
+    }
+    .cta-f input::placeholder{color:rgba(255,255,255,.22)}
+    .cta-f input:focus{border-color:rgba(255,255,255,.18)}
+    .cta-f button{
+      background:#fff;color:var(--g);border:0;border-radius:6px;
+      padding:10px 20px;font-size:13px;font-weight:700;white-space:nowrap;
+      font-family:inherit;transition:background var(--e);
+    }
+    .cta-f button:hover{background:var(--gt)}
+    @media(max-width:700px){
+      .cta{flex-direction:column;padding:28px 22px;text-align:center}
+      .cta-f{width:100%;flex-direction:column}
+      .cta-f input{width:100%}
+    }
+
+    /* ═══ VALUES ═══ */
+    .vl{border-top:1px solid var(--rl);border-bottom:1px solid var(--rl);background:#fff;padding:28px 0}
+    .vl-r{display:flex;justify-content:center;gap:40px}
+    .vi{text-align:center}
+    .vi-ic{
+      width:34px;height:34px;border-radius:8px;
+      display:grid;place-items:center;
+      margin:0 auto 7px;background:var(--gt);
+    }
+    .vi-ic svg{width:15px;height:15px;stroke:var(--g);fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+    .vi h3{font-size:11.5px;font-weight:700;color:var(--ink);margin-bottom:1px}
+    .vi p{font-size:10.5px;color:var(--dm);max-width:110px;margin:0 auto}
+    @media(max-width:700px){.vl-r{flex-wrap:wrap;gap:20px 28px}}
+
+    /* ═══ FOOTER ═══ */
+    footer{background:var(--ink);color:rgba(255,255,255,.38)}
+
+    .fi-band{display:grid;grid-template-columns:repeat(6,1fr);height:120px}
+    .fi-band img{
+      width:100%;height:100%;object-fit:cover;
+      filter:brightness(.35) saturate(.45);
+      transition:filter .4s ease;
+    }
+    .fi-band img:hover{filter:brightness(.55) saturate(.65)}
+    @media(max-width:900px){
+      .fi-band{grid-template-columns:repeat(3,1fr);height:90px}
+      .fi-band img:nth-child(n+4){display:none}
+    }
+    @media(max-width:500px){
+      .fi-band{grid-template-columns:1fr 1fr;height:70px}
+      .fi-band img:nth-child(n+3){display:none}
+    }
+
+    .fn{border-bottom:1px solid rgba(255,255,255,.04);padding:36px 0}
+    .fn-i{display:flex;align-items:center;justify-content:space-between;gap:24px}
+    .fn h3{
+      font-family:'Fraunces',serif;font-size:18px;font-weight:400;
+      color:#fff;letter-spacing:-.01em;
+    }
+    .fn p{font-size:12.5px;color:rgba(255,255,255,.3);margin-top:2px;max-width:340px}
+    .fn-f{display:flex;gap:4px;flex-shrink:0}
+    .fn-f input{
+      padding:9px 14px;border-radius:5px;border:1px solid rgba(255,255,255,.06);
+      background:rgba(255,255,255,.03);color:#fff;font-size:12.5px;
+      font-family:inherit;width:230px;outline:0;
+    }
+    .fn-f input::placeholder{color:rgba(255,255,255,.18)}
+    .fn-f button{
+      background:var(--g);color:#fff;border:0;border-radius:5px;
+      padding:9px 18px;font-size:12.5px;font-weight:600;
+      font-family:inherit;transition:background var(--e);white-space:nowrap;
+    }
+    .fn-f button:hover{background:var(--g2)}
+    @media(max-width:700px){
+      .fn-i{flex-direction:column;text-align:center}
+      .fn-f{width:100%;flex-direction:column}
+      .fn-f input{width:100%}
+    }
+
+    .fg{padding:44px 0;border-bottom:1px solid rgba(255,255,255,.04)}
+    .fg-i{display:grid;grid-template-columns:1.5fr 1fr 1fr 1fr 1.2fr;gap:28px}
+    .fb-n{font-family:'Fraunces',serif;font-size:16px;font-weight:500;color:#fff;margin-bottom:8px;letter-spacing:-.01em}
+    .fb-d{font-size:12.5px;line-height:1.65;max-width:220px;margin-bottom:16px}
+    .fs{display:flex;gap:5px}
+    .fs a{
+      width:30px;height:30px;border-radius:5px;border:1px solid rgba(255,255,255,.05);
+      display:grid;place-items:center;text-decoration:none;transition:all var(--e);
+    }
+    .fs a:hover{border-color:rgba(255,255,255,.12);background:rgba(255,255,255,.03)}
+    .fs svg{width:13px;height:13px;fill:rgba(255,255,255,.35)}
+
+    .fc h4{
+      font-size:9px;font-weight:700;color:rgba(255,255,255,.15);
+      letter-spacing:.12em;text-transform:uppercase;margin-bottom:12px;
+    }
+    .fc a{
+      display:block;color:rgba(255,255,255,.4);text-decoration:none;
+      font-size:12.5px;padding:3px 0;transition:color var(--e);
+    }
+    .fc a:hover{color:rgba(255,255,255,.75)}
+
+    .fci-a{font-size:12.5px;line-height:1.7;margin-bottom:12px}
+    .fci-p{font-size:13px;color:rgba(255,255,255,.6);font-weight:600;text-decoration:none;display:block;margin-bottom:3px;transition:color var(--e)}
+    .fci-p:hover{color:#fff}
+    .fci-e{font-size:12.5px;color:var(--g);text-decoration:none;border-bottom:1px solid rgba(0,105,78,.25);transition:border-color var(--e)}
+    .fci-e:hover{border-color:var(--g)}
+    .fci-h{
+      margin-top:12px;padding-top:12px;border-top:1px solid rgba(255,255,255,.04);
+      font-size:11px;line-height:1.6;color:rgba(255,255,255,.22);
+    }
+    .fci-h strong{color:rgba(255,255,255,.35);font-weight:600}
+
+    @media(max-width:1000px){.fg-i{grid-template-columns:1fr 1fr 1fr}}
+    @media(max-width:600px){.fg-i{grid-template-columns:1fr 1fr;gap:24px 16px}}
+
+    .fb{padding:18px 0}
+    .fb-i{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+    .fb p{font-size:11px;color:rgba(255,255,255,.18)}
+    .fb-l{display:flex;gap:14px}
+    .fb-l a{font-size:11px;color:rgba(255,255,255,.18);text-decoration:none;transition:color var(--e)}
+    .fb-l a:hover{color:rgba(255,255,255,.4)}
+    .fw{font-size:9.5px;color:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.04);padding:3px 9px;border-radius:3px;letter-spacing:.04em}
+    @media(max-width:600px){.fb-i{flex-direction:column;align-items:center;text-align:center}}
+
+    /* ═══ A11Y ═══ */
+    .ay{position:fixed;bottom:16px;right:16px;z-index:500}
+    .ay button{
+      width:38px;height:38px;border-radius:50%;background:var(--g);
+      border:0;display:grid;place-items:center;transition:background var(--e);
+      box-shadow:0 2px 8px rgba(0,0,0,.15);
+    }
+    .ay button:hover{background:var(--g2)}
+    .ay svg{width:16px;height:16px;fill:#fff}
+
+    /* ═══ REVEAL ═══ */
+    .rv{opacity:0;transform:translateY(14px);transition:all .4s var(--eo)}
+    .rv.v{opacity:1;transform:none}
+  </style>
+</head>
+<body>
+
+<!-- ALERT -->
+<div class="al" id="al">
+  <span class="al-d"></span>
+  Vernon Ave & Hwy 100 — noise wall work begins Jan 21 <a href="#">View updates</a>
+  <button class="al-x" onclick="this.parentElement.remove()" aria-label="Dismiss">&times;</button>
+</div>
+
+<!-- NAV -->
+<div class="nw">
+  <div class="cx"><div class="n">
+    <a href="#" class="nb"><div class="nm">E</div><span class="nw-t">Better Together Edina</span></a>
+    <ul class="nc"><li><a href="#" class="on">Projects</a></li><li><a href="#">Map</a></li><li><a href="#">Updates</a></li><li><a href="#">Hearings</a></li><li><a href="#">About</a></li></ul>
+    <div class="nr">
+      <button class="n-lang">EN / ES</button>
+      <a href="#" class="n-si">Sign In</a>
+      <button class="n-cta">Create Account</button>
+      <button class="burger" onclick="openDrawer()" aria-label="Menu"><svg viewBox="0 0 24 24"><line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="20" y2="17"/></svg></button>
+    </div>
+  </div></div>
+</div>
+
+<!-- MOBILE DRAWER -->
+<div class="drawer-overlay" id="dov" onclick="closeDrawer()"></div>
+<div class="drawer" id="drw">
+  <div class="drawer-head">
+    <a href="#" class="nb"><div class="nm">E</div><span class="nw-t">Better Together Edina</span></a>
+    <button class="drawer-close" onclick="closeDrawer()" aria-label="Close"><svg viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button>
+  </div>
+  <div class="drawer-links">
+    <a href="#" class="on">Projects</a><a href="#">Map</a><a href="#">Updates</a><a href="#">Public Hearings</a><a href="#">About</a>
+  </div>
+  <div class="drawer-actions">
+    <button class="n-cta">Create Account</button>
+    <a href="#" class="n-si">Sign In</a>
+  </div>
+</div>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg"><img src="https://images.unsplash.com/photo-1558618666-fcd25c85f82e?w=1600&q=80" alt=""></div>
+  <div class="hero-in cx">
+    <div class="hero-ov">City of Edina, Minnesota</div>
+    <h1>Your voice shapes<br><em>Edina's future</em></h1>
+    <p class="hero-p">Explore city projects, share feedback, and stay connected to the decisions shaping our community.</p>
+    <div class="sb">
+      <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+      <input type="text" placeholder="Search projects, neighborhoods, or topics...">
+      <button class="sb-go"><span>Search</span></button>
+    </div>
+    <div class="hero-tags"><span>Parks</span><span>Street Reconstruction</span><span>Vernon Ave</span><span>Budget</span><span>Zoning</span></div>
+    <div class="hero-nums">
+      <div class="hn"><div class="hn-v" data-to="247">0</div><div class="hn-l">Active Projects</div></div>
+      <div class="hn"><div class="hn-v" data-to="12840">0</div><div class="hn-l">Members</div></div>
+      <div class="hn"><div class="hn-v" data-to="3206">0</div><div class="hn-l">Comments</div></div>
+      <div class="hn"><div class="hn-v" data-to="18">0</div><div class="hn-l">Open Feedback</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- FILTERS -->
+<div class="fl"><div class="cx"><div class="fl-r">
+  <div class="fl-s">
+    <span class="fl-lb">Filter</span>
+    <button class="ch on">All</button><button class="ch">Open for Feedback</button><button class="ch">Infrastructure</button><button class="ch">Parks & Rec</button><button class="ch">Hearings</button><button class="ch">Zoning</button><button class="ch">Budget</button>
+  </div>
+  <div class="sg"><button class="on">Grid</button><button>List</button><button>Map</button></div>
+</div></div></div>
+
+<!-- FEATURED -->
+<div class="sc rv"><div class="cx">
+  <div class="sh"><div><h2>Featured Projects</h2><small>Actively seeking community input</small></div><a href="#" class="sl">View all</a></div>
+  <div class="gf">
+    <!-- Card 1 -->
+    <div class="cd"><div class="ci fi"><img src="https://images.unsplash.com/photo-1545324418-cc1a3fa10c00?w=800&q=80" alt="Highway"><div class="ci-ov"></div><div class="bg bg-a">In Progress</div><div class="dt">Public Works</div></div><div class="cb"><div class="cc">Infrastructure</div><h3 class="ct ft-sz">Vernon Avenue & Highway 100 Interchange Improvements</h3><p class="ce">Major bridge replacement over Hwy 100 and the CP Railroad in partnership with Hennepin County and MnDOT.</p><div class="cf"><div class="cm"><span><svg viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>142</span><span><svg viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/></svg>1.2k</span></div><div class="ph"><div class="pt"><div class="ps on"></div><div class="ps on"></div><div class="ps on"></div><div class="ps"></div></div><span class="pn">3/4</span></div></div></div></div>
+    <!-- Card 2 -->
+    <div class="cd"><div class="ci fi"><img src="https://images.unsplash.com/photo-1554224155-6726b3ff858f?w=800&q=80" alt="Finance"><div class="ci-ov"></div><div class="bg bg-g">Open for Input</div><div class="dt">Finance</div></div><div class="cb"><div class="cc">Budget & Finance</div><h3 class="ct ft-sz">2026 Budget & Tax Levy</h3><p class="ce">The City is considering a $228M budget for 2026, including the proposed $65.5M tax levy.</p><div class="cf"><div class="cm"><span><svg viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>87</span><span><svg viewBox="0 0 24 24"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>3.4k</span></div><div class="ph"><div class="pt"><div class="ps on"></div><div class="ps on"></div><div class="ps"></div><div class="ps"></div></div><span class="pn">2/4</span></div></div></div></div>
+    <!-- Card 3 -->
+    <div class="cd"><div class="ci fi"><img src="https://images.unsplash.com/photo-1519003300449-424ad0405076?w=800&q=80" alt="Pedestrian"><div class="ci-ov"></div><div class="bg bg-g">Open for Input</div><div class="dt">Engineering</div></div><div class="cb"><div class="cc">Transportation</div><h3 class="ct ft-sz">Safe & Equitable Mobility Action Plan</h3><p class="ce">Comprehensive plan to reduce fatal and serious injury crashes for all road users.</p><div class="cf"><div class="cm"><span><svg viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>63</span><span><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><line x1="9" y1="9" x2="15" y2="9"/><line x1="9" y1="13" x2="15" y2="13"/></svg>Survey</span></div><div class="ph"><div class="pt"><div class="ps on"></div><div class="ps on"></div><div class="ps"></div><div class="ps"></div></div><span class="pn">2/4</span></div></div></div></div>
+  </div>
+</div></div>
+
+<!-- MAP -->
+<div class="sc rv" style="padding-top:0"><div class="cx">
+  <div class="sh"><div><h2>Explore by Location</h2><small>Find projects near you</small></div></div>
+  <div class="mw"><div class="mbg">
+    <svg viewBox="0 0 1240 340" preserveAspectRatio="none" style="position:absolute;inset:0;width:100%;height:100%">
+      <rect x="550" y="0" width="4" height="340" fill="rgba(255,255,255,.1)" rx="2"/>
+      <text x="560" y="20" fill="rgba(255,255,255,.14)" font-size="8" font-weight="600" font-family="DM Sans,sans-serif">HWY 100</text>
+      <rect x="0" y="145" width="1240" height="4" fill="rgba(255,255,255,.1)" rx="2"/>
+      <text x="12" y="140" fill="rgba(255,255,255,.14)" font-size="8" font-weight="600" font-family="DM Sans,sans-serif">HWY 62</text>
+      <rect x="0" y="280" width="1240" height="4" fill="rgba(255,255,255,.07)" rx="2"/>
+      <text x="12" y="275" fill="rgba(255,255,255,.11)" font-size="8" font-weight="600" font-family="DM Sans,sans-serif">I-494</text>
+      <text x="260" y="64" fill="rgba(255,255,255,.06)" font-size="10" font-weight="500" font-family="DM Sans,sans-serif">MORNINGSIDE</text>
+      <text x="670" y="64" fill="rgba(255,255,255,.06)" font-size="10" font-weight="500" font-family="DM Sans,sans-serif">HIGHLANDS</text>
+      <text x="260" y="220" fill="rgba(255,255,255,.06)" font-size="10" font-weight="500" font-family="DM Sans,sans-serif">COUNTRYSIDE</text>
+      <text x="670" y="220" fill="rgba(255,255,255,.06)" font-size="10" font-weight="500" font-family="DM Sans,sans-serif">SOUTHDALE</text>
+    </svg>
+    <div class="pn2" style="top:68px;left:530px"><div class="pd pa">V</div><div class="pp">Vernon Ave & Hwy 100</div></div>
+    <div class="pn2" style="top:165px;left:230px"><div class="pd pg">P</div><div class="pp">Presidents A & B</div></div>
+    <div class="pn2" style="top:108px;left:400px"><div class="pd pg">K</div><div class="pp">Prospect Knolls</div></div>
+    <div class="pn2" style="top:245px;left:780px"><div class="pd pb">S</div><div class="pp">Southdale Planning</div></div>
+    <div class="pn2" style="top:138px;left:890px"><div class="pd pg">A</div><div class="pp">Art Center</div></div>
+    <div class="pn2" style="top:200px;left:340px"><div class="pd pb">R</div><div class="pp">Rosland Park</div></div>
+    <div class="pn2" style="top:272px;left:640px"><div class="pd pg">W</div><div class="pp">Water Treatment</div></div>
+    <div class="mc"><h3>Edina, MN</h3><p>7 active projects</p></div>
+    <div class="ms"><input type="text" placeholder="Search address..."><button>Find</button></div>
+    <div class="ml"><div class="ml-i"><div class="ml-d" style="background:var(--g)"></div>Feedback</div><div class="ml-i"><div class="ml-d" style="background:var(--am)"></div>In Progress</div><div class="ml-i"><div class="ml-d" style="background:var(--bl)"></div>Info</div></div>
+  </div></div>
+</div></div>
+
+<!-- ALL PROJECTS -->
+<div class="sc rv"><div class="cx">
+  <div class="sh"><div><h2>All Projects</h2><small>247 projects across Edina</small></div><a href="#" class="sl">Sort & Filter</a></div>
+  <div class="ga">
+    <div class="cd"><div class="ci si"><img src="https://images.unsplash.com/photo-1590674899484-d5640e854abe?w=600&q=75" alt=""><div class="ci-ov"></div><div class="bg bg-a">In Progress</div></div><div class="cb"><div class="cc">Infrastructure</div><h3 class="ct sm-sz">Prospect Knolls Roadway Reconstruction</h3><p class="ce">2026 roadway reconstruction including pavement, utility, and pedestrian improvements.</p><div class="cf"><div class="cm"><span><svg viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>34</span></div><div class="ph"><div class="pt"><div class="ps on"></div><div class="ps"></div><div class="ps"></div><div class="ps"></div></div><span class="pn">1/4</span></div></div></div></div>
+    <div class="cd"><div class="ci si"><img src="https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=600&q=75" alt=""><div class="ci-ov"></div><div class="bg bg-a">In Progress</div></div><div class="cb"><div class="cc">Infrastructure</div><h3 class="ct sm-sz">Parklawn Court Roadway Reconstruction</h3><p class="ce">Complete reconstruction of roadway pavement and utility improvements.</p><div class="cf"><div class="cm"><span><svg viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>18</span></div><div class="ph"><div class="pt"><div class="ps on"></div><div class="ps"></div><div class="ps"></div><div class="ps"></div></div><span class="pn">1/4</span></div></div></div></div>
+    <div class="cd"><div class="ci si"><img src="https://images.unsplash.com/photo-1513364776144-60967b0f800f?w=600&q=75" alt=""><div class="ci-ov"></div><div class="bg bg-b">Info</div></div><div class="cb"><div class="cc">Community</div><h3 class="ct sm-sz">Edina Art Center — Southdale Location</h3><p class="ce">Moving into the new Southdale Library building. Learn about the transition.</p><div class="cf"><div class="cm"><span><svg viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>56</span></div><div class="ph"><div class="pt"><div class="ps on"></div><div class="ps on"></div><div class="ps"></div><div class="ps"></div></div><span class="pn">2/4</span></div></div></div></div>
+    <div class="cd"><div class="ci si"><img src="https://images.unsplash.com/photo-1504328345606-18bbc8c9d7d1?w=600&q=75" alt=""><div class="ci-ov"></div><div class="bg bg-g">Open</div></div><div class="cb"><div class="cc">Utilities</div><h3 class="ct sm-sz">Water Treatment Expansion</h3><p class="ce">Expanding capacity to serve Edina's growing infrastructure needs.</p><div class="cf"><div class="cm"><span><svg viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>22</span></div><div class="ph"><div class="pt"><div class="ps on"></div><div class="ps"></div><div class="ps"></div><div class="ps"></div></div><span class="pn">1/4</span></div></div></div></div>
+    <div class="cd"><div class="ci si"><img src="https://images.unsplash.com/photo-1474487548417-781cb71495f3?w=600&q=75" alt=""><div class="ci-ov"></div><div class="bg bg-b">Info</div></div><div class="cb"><div class="cc">Transportation</div><h3 class="ct sm-sz">Railroad Crossing Safety & Quiet Zones</h3><p class="ce">Evaluating improvements and quiet zone designations at crossings.</p><div class="cf"><div class="cm"><span><svg viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>41</span></div><div class="ph"><div class="pt"><div class="ps on"></div><div class="ps on"></div><div class="ps on"></div><div class="ps"></div></div><span class="pn">3/4</span></div></div></div></div>
+    <div class="cd"><div class="ci si"><img src="https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?w=600&q=75" alt=""><div class="ci-ov"></div><div class="bg bg-c">Hearing</div></div><div class="cb"><div class="cc">Planning & Zoning</div><h3 class="ct sm-sz">Rivian at Galleria — Conditional Use Permit</h3><p class="ce">CUP application review for Rivian showroom at the Galleria.</p><div class="cf"><div class="cm"><span><svg viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>28</span></div><div class="ph"><div class="pt"><div class="ps on"></div><div class="ps on"></div><div class="ps"></div><div class="ps"></div></div><span class="pn">2/4</span></div></div></div></div>
+  </div>
+  <div class="mb"><button>Load More Projects</button></div>
+</div></div>
+
+<!-- UPDATES -->
+<div class="sc rv"><div class="cx">
+  <div class="sh"><div><h2>Latest Updates</h2><small>Recent project news</small></div><a href="#" class="sl">All updates</a></div>
+  <div class="gu">
+    <div class="uc"><div class="ud"><div class="ud-m">Jan</div><div class="ud-d">13</div></div><div class="ub"><h3>Vernon Ave: Noise Wall Planking Delivery</h3><p>Installation begins Jan 21 on northbound Hwy 100 onramp. Temporary closures 9am–4pm.</p><span class="ut">Infrastructure</span></div></div>
+    <div class="uc"><div class="ud"><div class="ud-m">Jan</div><div class="ud-d">10</div></div><div class="ub"><h3>Council Approves Public Safety Resolution</h3><p>Affirming commitment to constitutional rights and equal treatment for all residents.</p><span class="ut">City Council</span></div></div>
+    <div class="uc"><div class="ud"><div class="ud-m">Jan</div><div class="ud-d">08</div></div><div class="ub"><h3>Community Food Drive for VEAP</h3><p>Supporting families experiencing food insecurity through Volunteers Enlisted to Assist People.</p><span class="ut">Community</span></div></div>
+    <div class="uc"><div class="ud"><div class="ud-m">Jan</div><div class="ud-d">06</div></div><div class="ub"><h3>Water Meter Replacement Program</h3><p>Meters replaced over four years for accurate billing and resource efficiency.</p><span class="ut">Utilities</span></div></div>
+  </div>
+</div></div>
+
+<!-- CTA -->
+<div class="sc rv" style="padding-top:0"><div class="cx">
+  <div class="cta">
+    <div><h2>Stay in the loop on what matters to you</h2><p>Create your free account to follow projects, receive updates, and share your voice.</p></div>
+    <div class="cta-f"><input type="email" placeholder="Your email address"><button>Get Started</button></div>
+  </div>
+</div></div>
+
+<!-- VALUES -->
+<div class="vl"><div class="cx"><div class="vl-r">
+  <div class="vi"><div class="vi-ic"><svg viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></div><h3>Engagement</h3><p>Inclusive participation</p></div>
+  <div class="vi"><div class="vi-ic"><svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></div><h3>Equity</h3><p>Accessible to all</p></div>
+  <div class="vi"><div class="vi-ic"><svg viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg></div><h3>Health</h3><p>Community wellbeing</p></div>
+  <div class="vi"><div class="vi-ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg></div><h3>Stewardship</h3><p>Transparent governance</p></div>
+  <div class="vi"><div class="vi-ic"><svg viewBox="0 0 24 24"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/><polyline points="17 6 23 6 23 12"/></svg></div><h3>Sustainability</h3><p>Built for the long term</p></div>
+</div></div></div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="fi-band">
+    <img src="https://images.unsplash.com/photo-1568605114967-8130f3a36994?w=400&q=70" alt="">
+    <img src="https://images.unsplash.com/photo-1501854140801-50d01698950b?w=400&q=70" alt="">
+    <img src="https://images.unsplash.com/photo-1517457373958-b7bdd4587205?w=400&q=70" alt="">
+    <img src="https://images.unsplash.com/photo-1494526585095-c41746248156?w=400&q=70" alt="">
+    <img src="https://images.unsplash.com/photo-1523217582562-09d0def993a6?w=400&q=70" alt="">
+    <img src="https://images.unsplash.com/photo-1560518883-ce09059eeffa?w=400&q=70" alt="">
+  </div>
+  <div class="fn"><div class="cx"><div class="fn-i">
+    <div><h3>Never miss an update</h3><p>Weekly digests of projects in your neighborhood.</p></div>
+    <div class="fn-f"><input type="email" placeholder="Your email address"><button>Subscribe</button></div>
+  </div></div></div>
+  <div class="fg"><div class="cx"><div class="fg-i">
+    <div>
+      <div class="fb-n">Better Together Edina</div>
+      <p class="fb-d">The City of Edina's engagement platform. Your voice matters in every decision.</p>
+      <div class="fs">
+        <a href="#" aria-label="Facebook"><svg viewBox="0 0 24 24"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg></a>
+        <a href="#" aria-label="X"><svg viewBox="0 0 24 24"><path d="M4 4l6.5 8L4 20h2l5.5-6.8L16 20h4l-6.8-8.5L20 4h-2l-5.2 6.3L8 4H4z"/></svg></a>
+        <a href="#" aria-label="Instagram"><svg viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="5"/><circle cx="17.5" cy="6.5" r="1.5"/></svg></a>
+        <a href="#" aria-label="YouTube"><svg viewBox="0 0 24 24"><path d="M22.54 6.42a2.78 2.78 0 0 0-1.94-2C18.88 4 12 4 12 4s-6.88 0-8.6.46a2.78 2.78 0 0 0-1.94 2A29 29 0 0 0 1 11.75a29 29 0 0 0 .46 5.33A2.78 2.78 0 0 0 3.4 19.1c1.72.46 8.6.46 8.6.46s6.88 0 8.6-.46a2.78 2.78 0 0 0 1.94-2 29 29 0 0 0 .46-5.33 29 29 0 0 0-.46-5.35z"/><polygon points="9.75 15.02 15.5 11.75 9.75 8.48"/></svg></a>
+      </div>
+    </div>
+    <div class="fc"><h4>Explore</h4><a href="#">All Projects</a><a href="#">Project Map</a><a href="#">Public Hearings</a><a href="#">Surveys</a><a href="#">Updates</a></div>
+    <div class="fc"><h4>Resources</h4><a href="#">How It Works</a><a href="#">FAQs</a><a href="#">Accessibility</a><a href="#">Privacy</a><a href="#">Terms</a></div>
+    <div class="fc"><h4>Departments</h4><a href="#">Public Works</a><a href="#">Community Dev</a><a href="#">Parks & Rec</a><a href="#">Finance</a><a href="#">Engineering</a></div>
+    <div class="fc"><h4>City of Edina</h4><div class="fci-a">4801 W. 50th Street<br>Edina, MN 55424</div><a href="tel:9529278861" class="fci-p">952-927-8861</a><a href="mailto:mail@EdinaMN.gov" class="fci-e">mail@EdinaMN.gov</a><div class="fci-h"><strong>City Hall</strong><br>Mon–Fri, 8 AM – 4:30 PM</div></div>
+  </div></div></div>
+  <div class="fb"><div class="cx"><div class="fb-i">
+    <p>&copy; 2026 City of Edina, Minnesota</p>
+    <div class="fb-l"><a href="#">Accessibility</a><a href="#">Privacy</a><a href="#">Terms</a><a href="#">EdinaMN.gov</a></div>
+    <div class="fw">WCAG 2.2 AA</div>
+  </div></div></div>
+</footer>
+
+<!-- A11Y -->
+<div class="ay"><button aria-label="Accessibility"><svg viewBox="0 0 24 24"><circle cx="12" cy="4" r="2"/><path d="M12 8c-4 0-7 1-7 2v1h14v-1c0-1-3-2-7-2z"/><path d="M9 14l-2 8h2l1.5-5h3L15 22h2l-2-8"/></svg></button></div>
+
+<script>
+// Drawer
+function openDrawer(){document.getElementById('drw').classList.add('open');document.getElementById('dov').classList.add('open');document.body.style.overflow='hidden'}
+function closeDrawer(){document.getElementById('drw').classList.remove('open');document.getElementById('dov').classList.remove('open');document.body.style.overflow=''}
+
+// Chips
+document.querySelectorAll('.ch').forEach(c=>c.addEventListener('click',()=>{document.querySelectorAll('.ch').forEach(x=>x.classList.remove('on'));c.classList.add('on')}));
+document.querySelectorAll('.sg button').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('.sg button').forEach(x=>x.classList.remove('on'));b.classList.add('on')}));
+
+// Reveal
+const io=new IntersectionObserver(e=>e.forEach(el=>{if(el.isIntersecting){el.target.classList.add('v');io.unobserve(el.target)}}),{threshold:.04});
+document.querySelectorAll('.rv').forEach(el=>io.observe(el));
+
+// Counter
+function animateCounters(){
+  document.querySelectorAll('[data-to]').forEach(el=>{
+    const end=parseInt(el.dataset.to);
+    const dur=1200;const start=performance.now();
+    const fmt=n=>n>=1000?n.toLocaleString():n;
+    function step(now){
+      const p=Math.min((now-start)/dur,1);
+      const ease=1-Math.pow(1-p,3);
+      el.textContent=fmt(Math.round(end*ease));
+      if(p<1)requestAnimationFrame(step);
+    }
+    requestAnimationFrame(step);
+  });
+}
+const cio=new IntersectionObserver(e=>{if(e[0].isIntersecting){animateCounters();cio.disconnect()}},{threshold:.3});
+cio.observe(document.querySelector('.hero-nums'));
+</script>
+</body>
+</html>
